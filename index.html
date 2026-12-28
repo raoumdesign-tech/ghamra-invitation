@@ -148,12 +148,14 @@ html, body {
     animation: none;
   }
 }  
-/* الدخول إلى المكان بعد فتح الباب */
+/* حركة الدخول من فتحة الباب */
 .scene.entering {
-  transform: scale(2.5);
+  transform: scale(2.8) translateY(8%);
+  transform-origin: 50% 55%;
   opacity: 0;
-  transition: transform 1.5s ease-in, opacity 1.5s ease-in;
-  transform-origin: center center;
+  transition:
+    transform 1.5s cubic-bezier(.65, 0, .25, 1),
+    opacity 1.5s ease-in;
 }
 </style>
 </head>
@@ -202,20 +204,20 @@ handle.addEventListener("click", () => {
 
   isOpening = true;
 
-  // فتح الباب
+  // فتح المصراعين
   scene.classList.add("open");
 
-  // بدء حركة الدخول بعد اكتمال فتح الباب
+  // الدخول باتجاه فتحة الباب بعد اكتمال الفتح
   setTimeout(() => {
     scene.classList.add("entering");
   }, 1800);
 
-  // الانتقال إلى Canva بعد انتهاء الحركة
+  // الانتقال بعد انتهاء حركة الدخول
   setTimeout(() => {
     if (CANVA_URL.startsWith("https://")) {
       window.location.href = CANVA_URL;
     }
-  }, 3500);
+  }, 3400);
 });
 </script>
 </body>
