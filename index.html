@@ -7,47 +7,43 @@
 <title>دعوة الغمرة</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   margin: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #eee5d6;
 }
 
 .scene {
   position: relative;
   width: 100%;
   height: 100%;
+  background: url("background.png") center center / 100% 100% no-repeat;
+  perspective: 1800px;
   overflow: hidden;
-  background-image: url("background.png");
-  background-size: cover;
-  background-position: center;
-  perspective: 1400px;
 }
 
 .door {
   position: absolute;
-  top: 50%;
-  left: 50%;
   width: min(94vw, 760px);
   height: min(76vh, 1250px);
+  left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  display: flex;
+  transform-style: preserve-3d;
   z-index: 2;
 }
 
 .leaf {
+  position: absolute;
+  top: 0;
   width: 50%;
   height: 100%;
   object-fit: fill;
-  position: absolute;
-  top: 0;
   transition: transform 1.8s cubic-bezier(.65,0,.25,1);
+  transform-style: preserve-3d;
   backface-visibility: hidden;
 }
 
@@ -62,20 +58,20 @@ html, body {
 }
 
 .scene.open .left {
-  transform: perspective(1000px) rotateY(-110deg);
+  transform: rotateY(-115deg);
 }
 
 .scene.open .right {
-  transform: perspective(1000px) rotateY(110deg);
+  transform: rotateY(115deg);
 }
 
 .handle {
   position: absolute;
   z-index: 5;
-  width: clamp(42px, 8vw, 90px);
+  width: clamp(38px, 8vw, 75px);
   height: auto;
   left: 50%;
-  top: 50%;
+  top: 55%;
   transform: translate(-50%, -50%);
   cursor: pointer;
   transition: opacity .3s ease;
@@ -119,12 +115,7 @@ html, body {
     <img class="leaf right" src="door-right.png" alt="">
   </div>
 
-  <img
-    class="handle"
-    id="handle"
-    src="handle.png"
-    alt="افتحي الباب"
-  >
+  <img class="handle" id="handle" src="handle.png" alt="افتحي الباب">
 
   <div class="hint">اضغطي لفتح الباب</div>
 
@@ -134,7 +125,7 @@ html, body {
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
 
-const CANVA_URL = "ضعِي_رابط_صفحة_CANVA_هنا";
+const CANVA_URL = "ضعي_رابط_كانفا_هنا";
 
 handle.addEventListener("click", () => {
   if (scene.classList.contains("open")) return;
@@ -150,4 +141,3 @@ handle.addEventListener("click", () => {
 </script>
 </body>
 </html>
-
