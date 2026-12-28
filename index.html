@@ -11,6 +11,13 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: "Katibeh";
+  src: url("./fonts/katibeh-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
 html, body {
   margin: 0;
   width: 100%;
@@ -156,6 +163,20 @@ html, body {
   transition:
     transform 1.5s cubic-bezier(.65, 0, .25, 1),
     opacity 1.5s ease-in;
+}
+.invitation-text {
+  position: absolute;
+  top: 96%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  font-family: "Katibeh", sans-serif;
+  font-weight: 400;
+  font-size: clamp(14px, 2.5vw, 24px);
+  color: #59352f;
+  z-index: 7;
+  white-space: nowrap;
 }
 </style>
 </head>
