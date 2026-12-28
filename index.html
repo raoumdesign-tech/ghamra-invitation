@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دعوة الغمرة</title>
 
 <style>
@@ -23,139 +22,186 @@ html, body {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
 .scene {
   position: relative;
-  width: min(100vw, 56.25vh);
-  aspect-ratio: 9 / 16;
+  width: min(100vw, 56.3125vh);
+  aspect-ratio: 1081.2 / 1920;
+  flex: none;
   overflow: hidden;
-  background: url("background.png") center / 100% 100% no-repeat;
-  perspective: 1800px;
-  isolation: isolate;
+  perspective: 1600px;
+  background: #eee5d6;
 }
 
-/* إطار الباب ومكانه */
-.door {
+/* الصور */
+
+.layer {
   position: absolute;
-  z-index: 3;
-  top: 19.2%;
-  left: 50%;
-  width: 78%;
-  height: 71%;
-  display: flex;
-  flex-direction: row;
-  direction: ltr;
-  transform: translateX(-50%);
-  transform-style: preserve-3d;
-}
-
-/* كل مصراع يأخذ نصف فتحة الباب */
-.leaf {
-  position: relative;
   display: block;
-  width: 50%;
+  max-width: none;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* الخلفية */
+.background {
+  left: 0;
+  top: 0;
+  width: 100%;
   height: 100%;
-  flex: 0 0 50%;
-  object-fit: fill;
-  backface-visibility: hidden;
-  transition: transform 1.8s cubic-bezier(.65, 0, .25, 1);
+  z-index: 0;
 }
 
-/* مفصل المصراع الأيسر */
-.left {
+/* الباب الأيمن */
+.door-right {
+  left: 13.678%;
+  top: 18.547%;
+  width: 36.263%;
+  height: 74.667%;
+  z-index: 2;
   transform-origin: left center;
+  transition: transform 1.8s cubic-bezier(.65,0,.25,1);
+  backface-visibility: hidden;
 }
 
-/* مفصل المصراع الأيمن */
-.right {
+/* الباب الأيسر */
+.door-left {
+  left: 49.944%;
+  top: 18.547%;
+  width: 36.263%;
+  height: 74.667%;
+  z-index: 1;
   transform-origin: right center;
+  transition: transform 1.8s cubic-bezier(.65,0,.25,1);
+  backface-visibility: hidden;
 }
 
-/* حركة الفتح */
-.scene.open .left {
-  transform: rotateY(-115deg);
+/* الروشان */
+.roshan {
+  left: 1.711%;
+  top: 7.260%;
+  width: 96.475%;
+  height: 40.719%;
+  z-index: 3;
 }
 
-.scene.open .right {
-  transform: rotateY(115deg);
+/* الجهنمية */
+.bougainvillea {
+  left: 26.423%;
+  top: 0;
+  width: 73.467%;
+  height: 60.198%;
+  z-index: 4;
+  transform-origin: 15% 10%;
+  animation: flowerMove 5s ease-in-out infinite alternate;
 }
 
 /* المقبض */
-.handle-button {
-  position: absolute;
+.handle {
+  left: 29.567%;
+  top: 46.234%;
+  width: 18.579%;
+  height: 11.469%;
   z-index: 5;
-  top: 55%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 58px;
-  height: 76px;
-  padding: 0;
-  border: 0;
-  background: transparent;
   cursor: pointer;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transition: opacity .4s;
 }
 
-.handle-button img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* أوراق الجهنمية المتساقطة */
+.fallen-petals {
+  left: 67.049%;
+  top: 91.760%;
+  width: 22.853%;
+  height: 8.240%;
+  z-index: 6;
 }
 
-.handle-button:focus-visible {
-  outline: 2px solid #94734d;
-  outline-offset: 5px;
+/* حركة الجهنمية */
+@keyframes flowerMove {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(1deg);
+  }
 }
 
-.scene.open .handle-button {
+/* فتح الباب */
+.scene.open .door-right {
+  transform: rotateY(-115deg);
+}
+
+.scene.open .door-left {
+  transform: rotateY(115deg);
+}
+
+.scene.open .handle {
   opacity: 0;
   pointer-events: none;
-  transition: opacity .3s;
 }
 
 /* عبارة فتح الباب */
 .hint {
   position: absolute;
-  z-index: 6;
-  bottom: 8%;
+  z-index: 7;
   left: 50%;
+  bottom: 5%;
   transform: translateX(-50%);
   color: #59402e;
   font-family: Tahoma, sans-serif;
-  font-size: clamp(11px, 3vw, 15px);
+  font-size: clamp(10px, 2.8vw, 15px);
   white-space: nowrap;
-  transition: opacity .3s;
+  pointer-events: none;
+  transition: opacity .4s;
 }
 
 .scene.open .hint {
   opacity: 0;
 }
-
-/* توافق الجوال */
-@media (max-aspect-ratio: 9/16) {
-  .scene {
-    width: 100vw;
-  }
-}
 </style>
 </head>
 
 <body>
+
 <div class="screen">
   <main class="scene" id="scene">
 
-    <div class="door">
-      <img class="leaf left" src="door-left.png" alt="">
-      <img class="leaf right" src="door-right.png" alt="">
-    </div>
+    <img class="layer background"
+         src="background.png" alt="">
 
-    <button class="handle-button" id="handle" aria-label="افتحي الباب">
-      <img src="handle.png" alt="">
+    <img class="layer door-right"
+         src="door-right.png" alt="">
+
+    <img class="layer door-left"
+         src="door-left.png" alt="">
+
+    <img class="layer roshan"
+         src="roshan.png" alt="">
+
+    <img class="layer bougainvillea"
+         src="bougainvillea.png" alt="">
+
+    <button class="layer handle"
+            id="handle"
+            aria-label="افتحي الباب">
+      <img src="handle.png"
+           alt=""
+           style="width:100%;height:100%;object-fit:fill;">
     </button>
 
-    <div class="hint">اضغطي لفتح الباب</div>
+    <img class="layer fallen-petals"
+         src="fallen-petals.png" alt="">
+
+    <div class="hint">اضغطي على المقبض لفتح الباب</div>
 
   </main>
 </div>
@@ -164,6 +210,7 @@ html, body {
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
 
+/* ضعي رابط دعوة Canva هنا لاحقاً */
 const CANVA_URL = "";
 
 let isOpening = false;
@@ -174,12 +221,13 @@ handle.addEventListener("click", () => {
   isOpening = true;
   scene.classList.add("open");
 
-  setTimeout(() => {
-    if (CANVA_URL.startsWith("https://")) {
+  if (CANVA_URL.startsWith("https://")) {
+    setTimeout(() => {
       window.location.href = CANVA_URL;
-    }
-  }, 2100);
+    }, 2200);
+  }
 });
 </script>
+
 </body>
 </html>
