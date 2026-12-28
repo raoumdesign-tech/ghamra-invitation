@@ -1,1 +1,153 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة الغمرة</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #eee5d6;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-image: url("background.png");
+  background-size: cover;
+  background-position: center;
+  perspective: 1400px;
+}
+
+.door {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(94vw, 760px);
+  height: min(76vh, 1250px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  z-index: 2;
+}
+
+.leaf {
+  width: 50%;
+  height: 100%;
+  object-fit: fill;
+  position: absolute;
+  top: 0;
+  transition: transform 1.8s cubic-bezier(.65,0,.25,1);
+  backface-visibility: hidden;
+}
+
+.left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.scene.open .left {
+  transform: perspective(1000px) rotateY(-110deg);
+}
+
+.scene.open .right {
+  transform: perspective(1000px) rotateY(110deg);
+}
+
+.handle {
+  position: absolute;
+  z-index: 5;
+  width: clamp(42px, 8vw, 90px);
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: opacity .3s ease;
+}
+
+.scene.open .handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hint {
+  position: absolute;
+  z-index: 6;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #59402e;
+  font-family: Tahoma, sans-serif;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.scene.open .hint {
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .door {
+    width: 96vw;
+    height: 70vh;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="scene" id="scene">
+
+  <div class="door">
+    <img class="leaf left" src="door-left.png" alt="">
+    <img class="leaf right" src="door-right.png" alt="">
+  </div>
+
+  <img
+    class="handle"
+    id="handle"
+    src="handle.png"
+    alt="افتحي الباب"
+  >
+
+  <div class="hint">اضغطي لفتح الباب</div>
+
+</div>
+
+<script>
+const scene = document.getElementById("scene");
+const handle = document.getElementById("handle");
+
+const CANVA_URL = "ضعِي_رابط_صفحة_CANVA_هنا";
+
+handle.addEventListener("click", () => {
+  if (scene.classList.contains("open")) return;
+
+  scene.classList.add("open");
+
+  setTimeout(() => {
+    if (CANVA_URL.startsWith("https://")) {
+      window.location.href = CANVA_URL;
+    }
+  }, 2200);
+});
+</script>
+</body>
+</html>
+
