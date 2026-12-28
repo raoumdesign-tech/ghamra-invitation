@@ -186,8 +186,8 @@ html, body {
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
 
-/* نضيف رابط Canva بعد الاختبار */
-const CANVA_URL = "";
+/* ضعي رابط صفحة Canva هنا */
+const CANVA_URL = "ضعي_رابط_كانفا_هنا";
 
 let isOpening = false;
 
@@ -195,13 +195,21 @@ handle.addEventListener("click", () => {
   if (isOpening) return;
 
   isOpening = true;
+
+  // فتح الباب
   scene.classList.add("open");
 
-  if (CANVA_URL.startsWith("https://")) {
-    setTimeout(() => {
+  // بعد اكتمال فتح الباب، الدخول إلى المكان
+  setTimeout(() => {
+    scene.classList.add("entering");
+  }, 1800);
+
+  // الانتقال إلى صفحة Canva
+  setTimeout(() => {
+    if (CANVA_URL.startsWith("https://")) {
       window.location.href = CANVA_URL;
-    }, 2200);
-  }
+    }
+  }, 3000);
 });
 </script>
 </body>
