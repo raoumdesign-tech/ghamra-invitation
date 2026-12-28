@@ -147,6 +147,13 @@ html, body {
   .bougainvillea {
     animation: none;
   }
+}  
+/* الدخول إلى المكان بعد فتح الباب */
+.scene.entering {
+  transform: scale(2.5);
+  opacity: 0;
+  transition: transform 1.5s ease-in, opacity 1.5s ease-in;
+  transform-origin: center center;
 }
 </style>
 </head>
@@ -186,7 +193,6 @@ html, body {
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
 
-/* ضعي رابط صفحة Canva هنا */
 const CANVA_URL = "ضعي_رابط_كانفا_هنا";
 
 let isOpening = false;
@@ -199,17 +205,17 @@ handle.addEventListener("click", () => {
   // فتح الباب
   scene.classList.add("open");
 
-  // بعد اكتمال فتح الباب، الدخول إلى المكان
+  // بدء حركة الدخول بعد اكتمال فتح الباب
   setTimeout(() => {
     scene.classList.add("entering");
   }, 1800);
 
-  // الانتقال إلى صفحة Canva
+  // الانتقال إلى Canva بعد انتهاء الحركة
   setTimeout(() => {
     if (CANVA_URL.startsWith("https://")) {
       window.location.href = CANVA_URL;
     }
-  }, 3000);
+  }, 3500);
 });
 </script>
 </body>
