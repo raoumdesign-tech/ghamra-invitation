@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة الغمرة</title>
 
 <style>
@@ -14,46 +14,58 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background: #eee5d6;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .scene {
   position: relative;
-  width: 100%;
-  height: 100%;
-  background: url("background.png") center center / 100% 100% no-repeat;
-  perspective: 1800px;
+  width: min(100vw, 56.28vh);
+  aspect-ratio: 941 / 1672;
+  flex: none;
+  background: url("background.png") center / 100% 100% no-repeat;
   overflow: hidden;
+  perspective: 1600px;
 }
 
+/* الباب داخل فتحة الروشان */
 .door {
   position: absolute;
-  width: min(94vw, 760px);
-  height: min(76vh, 1250px);
+  top: 19.2%;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  height: 60.2%;
+  width: auto;
+  display: flex;
+  direction: ltr;
+  transform: translateX(-50%);
   transform-style: preserve-3d;
-  z-index: 2;
+  z-index: 3;
 }
 
 .leaf {
-  position: absolute;
-  top: 0;
-  width: 50%;
+  display: block;
   height: 100%;
-  object-fit: fill;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  flex: none;
   transition: transform 1.8s cubic-bezier(.65,0,.25,1);
-  transform-style: preserve-3d;
   backface-visibility: hidden;
 }
 
 .left {
-  left: 0;
   transform-origin: left center;
 }
 
 .right {
-  right: 0;
   transform-origin: right center;
 }
 
@@ -65,78 +77,89 @@ html, body {
   transform: rotateY(115deg);
 }
 
-.handle {
+/* مقبض الباب */
+.handle-button {
   position: absolute;
   z-index: 5;
-  width: clamp(38px, 8vw, 75px);
-  height: auto;
+  top: 48%;
   left: 50%;
-  top: 55%;
   transform: translate(-50%, -50%);
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
   cursor: pointer;
   transition: opacity .3s ease;
 }
 
-.scene.open .handle {
+.handle-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.scene.open .handle-button {
   opacity: 0;
   pointer-events: none;
 }
 
 .hint {
   position: absolute;
-  z-index: 6;
   bottom: 8%;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 6;
   color: #59402e;
   font-family: Tahoma, sans-serif;
-  font-size: 15px;
+  font-size: clamp(11px, 3vw, 15px);
   white-space: nowrap;
+  transition: opacity .3s ease;
 }
 
 .scene.open .hint {
   opacity: 0;
 }
-
-@media (max-width: 600px) {
-  .door {
-    width: 96vw;
-    height: 70vh;
-  }
-}
 </style>
 </head>
 
 <body>
-<div class="scene" id="scene">
+<div class="screen">
+  <main class="scene" id="scene">
 
-  <div class="door">
-    <img class="leaf left" src="door-left.png" alt="">
-    <img class="leaf right" src="door-right.png" alt="">
-  </div>
+    <div class="door">
+      <img class="leaf left" src="door-left.png" alt="">
+      <img class="leaf right" src="door-right.png" alt="">
+    </div>
 
-  <img class="handle" id="handle" src="handle.png" alt="افتحي الباب">
+    <button class="handle-button" id="handle" aria-label="افتحي الباب">
+      <img src="handle.png" alt="">
+    </button>
 
-  <div class="hint">اضغطي لفتح الباب</div>
+    <div class="hint">اضغطي لفتح الباب</div>
 
+  </main>
 </div>
 
 <script>
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
 
-const CANVA_URL = "ضعي_رابط_كانفا_هنا";
+const CANVA_URL = "";
 
 handle.addEventListener("click", () => {
   if (scene.classList.contains("open")) return;
 
   scene.classList.add("open");
 
-  setTimeout(() => {
-    if (CANVA_URL.startsWith("https://")) {
+  if (CANVA_URL.startsWith("https://")) {
+    setTimeout(() => {
       window.location.href = CANVA_URL;
-    }
-  }, 2200);
+    }, 2200);
+  }
 });
 </script>
 </body>
