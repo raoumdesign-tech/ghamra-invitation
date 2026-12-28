@@ -6,8 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة الغمرة</title>
 
-  <style>
-
+<style>
 * {
   box-sizing: border-box;
 }
@@ -29,6 +28,7 @@ html, body {
   overflow: hidden;
 }
 
+/* مساحة التصميم المرجعية */
 .scene {
   position: relative;
   width: min(100vw, 56.3125vh);
@@ -38,14 +38,16 @@ html, body {
   perspective: 1800px;
 }
 
+/* العناصر */
 .layer {
   position: absolute;
   display: block;
   max-width: none;
+  object-fit: fill;
   user-select: none;
 }
 
-/* الخلفية */
+/* الخلفية الأساسية */
 .background {
   left: 0;
   top: 0;
@@ -54,8 +56,7 @@ html, body {
   z-index: 0;
 }
 
-    
-/* مصراع الباب الأيسر - موقعه حسب Canva */
+/* الباب الموجود في النصف الأيسر حسب إحداثيات Canva */
 .door-left {
   left: 13.678%;
   top: 18.547%;
@@ -67,7 +68,7 @@ html, body {
   backface-visibility: hidden;
 }
 
-/* مصراع الباب الأيمن - موقعه حسب Canva */
+/* الباب الموجود في النصف الأيمن حسب إحداثيات Canva */
 .door-right {
   left: 49.944%;
   top: 18.547%;
@@ -79,7 +80,7 @@ html, body {
   backface-visibility: hidden;
 }
 
-/* الروشان */
+/* الروشان العلوي */
 .roshan {
   left: 1.711%;
   top: 7.260%;
@@ -88,22 +89,19 @@ html, body {
   z-index: 3;
 }
 
-/* الجهنمية - الركن العلوي الأيسر */
+/* الجهنمية في الركن العلوي الأيسر - ثابتة */
 .bougainvillea {
   left: 26.423%;
-  right: auto;
   top: 0%;
-  width: 48%;
-  height: 30%;
-  object-fit: contain;
-  object-position: left top;
+  width: 73.467%;
+  height: 60.198%;
   z-index: 4;
+ transform-origin: 85% 10%;
 }
 
-/* المقبض - الجهة اليمنى */
+/* مقبض الباب */
 .handle {
   left: 51.85%;
-  right: auto;
   top: 46.234%;
   width: 18.579%;
   height: 11.469%;
@@ -116,25 +114,22 @@ html, body {
 }
 
 .handle img {
-  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
 }
 
-/* البتلات - أسفل الباب جهة اليسار */
+/* بتلات الجهنمية المتساقطة */
 .fallen-petals {
   left: 10.1%;
-  right: auto;
   top: 91.760%;
   width: 22.853%;
   height: 8.240%;
-  object-fit: contain;
   z-index: 6;
   pointer-events: none;
 }
 
-/* فتح الباب */
+/* فتح المصراعين */
 .scene.open .door-right {
   transform: rotateY(-115deg);
 }
@@ -146,6 +141,12 @@ html, body {
 .scene.open .handle {
   opacity: 0;
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bougainvillea {
+    animation: none;
+  }
 }
 </style>
 </head>
