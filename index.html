@@ -229,37 +229,61 @@ html, body {
   z-index: 1;
 }
 
-/* الطبقة الثانية: كلمة غمرة */
+/* كلمة غمرة */
 .ghamra-word {
   position: absolute;
-  left: 29.385%;
-  top: 13.103%;
-  width: 41.237%;
-  height: 17.234%;
+  left: 35.8199%;
+  top: 11.3815%;
+  width: 35.9444%;
+  height: 20.5092%;
   z-index: 2;
 }
 
-/* الطبقة الثالثة: اسم رهف */
+/* اسم رهف */
 .rahaf-name {
   position: absolute;
-  left: 16.647%;
-  top: 28.300%;
-  width: 66.706%;
-  height: 13.746%;
+  left: 29.1142%;
+  top: 24.2756%;
+  width: 40.183%;
+  height: 13.8824%;
   z-index: 3;
 }
 
-/* ظهور كلمة غمرة واسم رهف بنفس الحركة */
-.ghamra-word,
-.rahaf-name {
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
+/* تاريخ المناسبة */
+.event-date {
+  position: absolute;
+  left: 22.7892%;
+  top: 40.2995%;
+  width: 54.429%;
+  height: 2.9951%;
+  z-index: 4;
 }
 
-/* إظهار العنصرين */
+/* بداية العناصر بالتمويه */
+.ghamra-word,
+.rahaf-name,
+.event-date {
+  opacity: 0;
+  filter: blur(12px);
+  transition: none;
+}
+
+/* ظهور العناصر بالتمويه إلى الوضوح */
 .invitation-page.show-names .ghamra-word,
-.invitation-page.show-names .rahaf-name {
-  opacity: 1;
+.invitation-page.show-names .rahaf-name,
+.invitation-page.show-names .event-date {
+  animation: blurToClear 1.2s ease-out forwards;
+}
+
+@keyframes blurToClear {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
 }
 </style>
 </head>
@@ -327,6 +351,11 @@ html, body {
     class="rahaf-name"
     src="rahaf-name.png"
     alt="رهف">
+
+  <img 
+    class="event-date" 
+    src="event-date.png" 
+    alt="تاريخ المناسبة">
 
 </main>
 
