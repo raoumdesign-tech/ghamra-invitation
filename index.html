@@ -218,45 +218,35 @@ html, body {
   z-index: 0;
 }
 
-/* كلمة غمرة */
-.ghamra-word {
+/* الطبقة الأولى: الفيديو والخلفية المدمجة */
+.invitation-video {
   position: absolute;
-  left: 29.385%;
-  top: 13.093%;
-  width: 41.237%;
-  height: 17.227%;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   z-index: 1;
 }
 
-/* اسم رهف */
-.rahaf-name {
+/* الطبقة الثانية: كلمة غمرة */
+.ghamra-word {
   position: absolute;
-  left: 16.647%;
-  top: 28.284%;
-  width: 66.706%;
-  height: 13.736%;
+  left: 29.385%;
+  top: 13.103%;
+  width: 41.237%;
+  height: 17.234%;
   z-index: 2;
 }
 
-/* خلفية المرآة */
-.mirror-background {
+/* الطبقة الثالثة: اسم رهف */
+.rahaf-name {
   position: absolute;
-  left: 17.013%;
-  top: 44.502%;
-  width: 37.518%;
-  height: 25.796%;
+  left: 16.647%;
+  top: 28.300%;
+  width: 66.706%;
+  height: 13.746%;
   z-index: 3;
-}
-
-/* فيديو الأم والبنت */
-.mother-daughter {
-  position: absolute;
-  left: 15.908%;
-  top: 44.105%;
-  width: 69.151%;
-  height: 49.463%;
-  z-index: 4;
-  object-fit: fill;
 }
 </style>
 </head>
@@ -304,34 +294,26 @@ html, body {
     src="invitation-background.png"
     alt=""
   >
+  
+ <video
+    class="invitation-video"
+    src="invitation-video.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto">
+  </video>
 
   <img
     class="ghamra-word"
     src="ghamra-word.png"
-    alt="غمرة"
-  >
+    alt="غمرة">
 
   <img
     class="rahaf-name"
     src="rahaf-name.png"
-    alt="رهف"
-  >
-
-<img
-  class="mirror-background"
-  src="mirror-background.png"
-  alt=""
->
-
-<video
-  class="mother-daughter"
-  src="mother-daughter.webm"
-  autoplay
-  muted
-  loop
-  playsinline
-  preload="metadata"
-></video>
+    alt="رهف">
 
 </main>
 
