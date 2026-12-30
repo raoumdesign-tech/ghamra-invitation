@@ -30,12 +30,16 @@
 html, body {
   margin: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #eee5d6;
 }
-
+  
 .screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
   width: 100%;
   height: 100%;
   display: flex;
@@ -192,6 +196,58 @@ html, body {
   align-items: center;
   justify-content: center;
 }
+
+/* الصفحة الثانية بعد فتح الباب */
+.invitation-page {
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 1366px;
+  aspect-ratio: 1366 / 2672.5;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* الخلفية */
+.invitation-background {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* كلمة غمرة */
+.ghamra-word {
+  position: absolute;
+  left: 29.385%;
+  top: 13.093%;
+  width: 41.237%;
+  height: 17.227%;
+  z-index: 1;
+}
+
+/* اسم رهف */
+.rahaf-name {
+  position: absolute;
+  left: 16.647%;
+  top: 28.284%;
+  width: 66.706%;
+  height: 13.736%;
+  z-index: 2;
+}
+
+/* فيديو الأم والبنت */
+.mother-daughter {
+  position: absolute;
+  left: 15.908%;
+  top: 44.105%;
+  width: 69.151%;
+  height: 49.463%;
+  z-index: 3;
+  object-fit: fill;
+}
 </style>
 </head>
 
@@ -230,33 +286,78 @@ html, body {
   </main>
 </div>
 
+<!-- الصفحة الثانية -->
+<main class="invitation-page" id="invitationPage">
+
+  <img
+    class="invitation-background"
+    src="invitation-background.png"
+    alt=""
+  >
+
+  <img
+    class="ghamra-word"
+    src="ghamra-word.png"
+    alt="غمرة"
+  >
+
+  <img
+    class="rahaf-name"
+    src="rahaf-name.png"
+    alt="رهف"
+  >
+
+  <video
+    class="mother-daughter"
+    src="mother-daughter.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+  ></video>
+
+</main>
+
+  
 <script>
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
+const invitationPage = document.getElementById("invitationPage");
+const screen = document.querySelector(".screen");
 
-const CANVA_URL = "ضعي_رابط_كانفا_هنا";
+let isOpening = false;
 
 let isOpening = false;
 
 handle.addEventListener("click", () => {
+
   if (isOpening) return;
 
   isOpening = true;
 
-  // يبدأ فتح الباب
+  // فتح الباب
   scene.classList.add("open");
 
-  // يبدأ التكبير مع حركة فتح الباب
+  // حركة الدخول
   setTimeout(() => {
     scene.classList.add("entering");
   }, 300);
 
-  // الانتقال بعد انتهاء الحركة
+  // إظهار الصفحة الثانية
   setTimeout(() => {
-    if (CANVA_URL.startsWith("https://")) {
-      window.location.href = CANVA_URL;
-    }
+
+    screen.style.display = "none";
+
+    invitationPage.style.display = "block";
+
+    window.scrollTo(0, 0);
+
+    const video = document.querySelector(".mother-daughter");
+    video.play().catch(() => {});
+
   }, 2100);
+
 });
 </script>
 </body>
