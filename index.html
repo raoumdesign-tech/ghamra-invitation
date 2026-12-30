@@ -238,6 +238,16 @@ html, body {
   z-index: 2;
 }
 
+/* خلفية المرآة */
+.mirror-background {
+  position: absolute;
+  left: 17.013%;
+  top: 44.502%;
+  width: 37.518%;
+  height: 25.796%;
+  z-index: 3;
+}
+
 /* فيديو الأم والبنت */
 .mother-daughter {
   position: absolute;
@@ -245,7 +255,7 @@ html, body {
   top: 44.105%;
   width: 69.151%;
   height: 49.463%;
-  z-index: 3;
+  z-index: 4;
   object-fit: fill;
 }
 </style>
@@ -307,15 +317,21 @@ html, body {
     alt="رهف"
   >
 
-  <video
-    class="mother-daughter"
-    src="mother-daughter.mp4"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-  ></video>
+<img
+  class="mirror-background"
+  src="mirror-background.png"
+  alt=""
+>
+
+<video
+  class="mother-daughter"
+  src="mother-daughter.webm"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="metadata"
+></video>
 
 </main>
 
