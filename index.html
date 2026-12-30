@@ -417,14 +417,9 @@ handle.addEventListener("click", () => {
 
     observer.observe(invitationPage);
 
-    // إظهار غمرة ورهف بعد ثانية ونصف
-    setTimeout(() => {
-      namesReady = true;
-
-      if (pageVisible) {
-        invitationPage.classList.add("show-names");
-      }
-    }, 1000);
+// إظهار الصور والأسماء فور الانتقال
+namesReady = true;
+invitationPage.classList.add("show-names");
 
   }, 2100);
 
