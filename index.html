@@ -286,6 +286,16 @@ html, body {
     filter: blur(0);
   }
 }
+
+/* ظهور صفحة الخلفية تدريجيًا خلال 3 ثوانٍ */
+.invitation-page {
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+
+.invitation-page.show-background {
+  opacity: 1;
+}
   
 </style>
 </head>
@@ -389,7 +399,9 @@ handle.addEventListener("click", () => {
 
     screen.style.display = "none";
     invitationPage.style.display = "block";
-
+    requestAnimationFrame(() => {
+  invitationPage.classList.add("show-background");
+});
     window.scrollTo(0, 0);
 
     // تشغيل الفيديو الجديد
