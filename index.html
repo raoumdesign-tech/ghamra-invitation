@@ -248,6 +248,44 @@ html, body {
   height: 13.746%;
   z-index: 3;
 }
+
+/* بداية ظهور عناصر الدعوة */
+.ghamra-word,
+.rahaf-name {
+  opacity: 0;
+}
+
+/* ظهور كلمة غمرة */
+.invitation-page.entering .ghamra-word {
+  animation: showGhamra 1.2s ease-out 0.5s forwards;
+}
+
+/* ظهور اسم رهف */
+.invitation-page.entering .rahaf-name {
+  animation: showRahaf 1.4s ease-out 1.2s forwards;
+}
+
+@keyframes showGhamra {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes showRahaf {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
 </head>
 
