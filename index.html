@@ -319,14 +319,11 @@ html, body {
 
 </main>
 
-  
 <script>
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
 const invitationPage = document.getElementById("invitationPage");
 const screen = document.querySelector(".screen");
-
-let isOpening = false;
 
 let isOpening = false;
 
@@ -336,24 +333,21 @@ handle.addEventListener("click", () => {
 
   isOpening = true;
 
-  // فتح الباب
   scene.classList.add("open");
 
-  // حركة الدخول
   setTimeout(() => {
     scene.classList.add("entering");
   }, 300);
 
-  // إظهار الصفحة الثانية
   setTimeout(() => {
 
     screen.style.display = "none";
-
     invitationPage.style.display = "block";
 
     window.scrollTo(0, 0);
 
     const video = document.querySelector(".mother-daughter");
+
     video.play().catch(() => {});
 
   }, 2100);
