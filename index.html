@@ -400,19 +400,21 @@ handle.addEventListener("click", () => {
 
     screen.style.display = "none";
     invitationPage.style.display = "block";
+
     requestAnimationFrame(() => {
-  invitationPage.classList.add("show-background");
-});
+      invitationPage.classList.add("show-background");
+    });
+
     window.scrollTo(0, 0);
 
-    // تشغيل الفيديو الجديد
+    // تشغيل الفيديو
     const video = document.querySelector(".invitation-video");
 
     if (video) {
       video.play().catch(() => {});
     }
 
-    // مراقبة ظهور صفحة الدعوة عند التمرير
+    // مراقبة ظهور صفحة الدعوة
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         pageVisible = entry.isIntersecting;
@@ -430,13 +432,16 @@ handle.addEventListener("click", () => {
 
     observer.observe(invitationPage);
 
-// إظهار الصور والأسماء فور الانتقال
-setTimeout(() => {
-  namesReady = true;
-  if (pageVisible) {
-    invitationPage.classList.add("show-names");
-  }
-}, 5000);
+    // ظهور الكلام بعد اكتمال ظهور الخلفية
+    setTimeout(() => {
+      namesReady = true;
+
+      if (pageVisible) {
+        invitationPage.classList.add("show-names");
+      }
+    }, 5000);
+
+  }, 2100);
 
 });
 </script>
