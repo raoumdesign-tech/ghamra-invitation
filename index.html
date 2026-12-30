@@ -259,16 +259,16 @@ html, body {
   z-index: 4;
 }
 
-/* بداية العناصر بالتمويه */
+/* بداية ظهور الأسماء والتاريخ */
 .ghamra-word,
 .rahaf-name,
 .event-date {
   opacity: 0;
   filter: blur(12px);
-  transition: none;
+  animation: none;
 }
 
-/* ظهور العناصر بالتمويه إلى الوضوح */
+/* التمويه إلى الوضوح */
 .invitation-page.show-names .ghamra-word,
 .invitation-page.show-names .rahaf-name,
 .invitation-page.show-names .event-date {
@@ -276,15 +276,17 @@ html, body {
 }
 
 @keyframes blurToClear {
-  from {
+  0% {
     opacity: 0;
     filter: blur(12px);
   }
-  to {
+
+  100% {
     opacity: 1;
     filter: blur(0);
   }
 }
+  
 </style>
 </head>
 
