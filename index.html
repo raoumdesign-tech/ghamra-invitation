@@ -249,42 +249,17 @@ html, body {
   z-index: 3;
 }
 
-/* بداية ظهور عناصر الدعوة */
+/* ظهور كلمة غمرة واسم رهف بنفس الحركة */
 .ghamra-word,
 .rahaf-name {
   opacity: 0;
+  transition: opacity 1.5s ease-in-out;
 }
 
-/* ظهور كلمة غمرة */
-.invitation-page.entering .ghamra-word {
-  animation: showGhamra 1.2s ease-out 0.5s forwards;
-}
-
-/* ظهور اسم رهف */
-.invitation-page.entering .rahaf-name {
-  animation: showRahaf 1.4s ease-out 1.2s forwards;
-}
-
-@keyframes showGhamra {
-  from {
-    opacity: 0;
-    transform: translateY(-35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes showRahaf {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* إظهار العنصرين */
+.invitation-page.show-names .ghamra-word,
+.invitation-page.show-names .rahaf-name {
+  opacity: 1;
 }
 </style>
 </head>
@@ -362,6 +337,8 @@ const invitationPage = document.getElementById("invitationPage");
 const screen = document.querySelector(".screen");
 
 let isOpening = false;
+let namesReady = false;
+let pageVisible = false;
 
 handle.addEventListener("click", () => {
 
@@ -369,12 +346,14 @@ handle.addEventListener("click", () => {
 
   isOpening = true;
 
+  // فتح الباب
   scene.classList.add("open");
 
   setTimeout(() => {
     scene.classList.add("entering");
   }, 300);
 
+  // الانتقال إلى صفحة الدعوة
   setTimeout(() => {
 
     screen.style.display = "none";
@@ -382,9 +361,39 @@ handle.addEventListener("click", () => {
 
     window.scrollTo(0, 0);
 
-    const video = document.querySelector(".mother-daughter");
+    // تشغيل الفيديو الجديد
+    const video = document.querySelector(".invitation-video");
 
-    video.play().catch(() => {});
+    if (video) {
+      video.play().catch(() => {});
+    }
+
+    // مراقبة ظهور صفحة الدعوة عند التمرير
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        pageVisible = entry.isIntersecting;
+
+        if (namesReady) {
+          invitationPage.classList.toggle(
+            "show-names",
+            pageVisible
+          );
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    observer.observe(invitationPage);
+
+    // إظهار غمرة ورهف بعد ثانية ونصف
+    setTimeout(() => {
+      namesReady = true;
+
+      if (pageVisible) {
+        invitationPage.classList.add("show-names");
+      }
+    }, 1500);
 
   }, 2100);
 
