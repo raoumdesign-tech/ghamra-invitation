@@ -430,10 +430,12 @@ handle.addEventListener("click", () => {
     observer.observe(invitationPage);
 
 // إظهار الصور والأسماء فور الانتقال
-namesReady = true;
-invitationPage.classList.add("show-names");
-
-  }, 2100);
+setTimeout(() => {
+  namesReady = true;
+  if (pageVisible) {
+    invitationPage.classList.add("show-names");
+  }
+}, 5000);
 
 });
 </script>
