@@ -310,6 +310,7 @@ html, body {
   margin: 0 auto;
   overflow: hidden;
   container-type: inline-size;
+  display: none;
 }
 
 /* الخلفية */
@@ -693,6 +694,7 @@ handle.addEventListener("click", () => {
 
     screen.style.display = "none";
     invitationPage.style.display = "block";
+    document.getElementById("invitationPage2").style.display = "block";
 
     requestAnimationFrame(() => {
       invitationPage.classList.add("show-background");
