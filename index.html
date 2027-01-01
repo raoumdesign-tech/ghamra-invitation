@@ -298,6 +298,12 @@ html, body {
   opacity: 1;
 }
 
+/* اختفاء الصفحة الأولى عند الانتقال للصفحة الثانية */
+.invitation-page.page-hidden {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
 /* =========================
    الصفحة الثانية
 ========================= */
@@ -800,7 +806,7 @@ html, body {
   <p class="page-2-text text-18">الرجـــــــــــاء تأكيــــــد الحضــــور في الأسفل</p>
   
 </main>
-  
+
 <script>
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
@@ -833,22 +839,19 @@ handle.addEventListener("click", () => {
 
     const invitationPage2 = document.getElementById("invitationPage2");
 
-const page2Observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    invitationPage2.classList.toggle(
-      "play-sequence",
-      entry.isIntersecting
-    );
-  });
-}, {
-  threshold: 0.15
-});
-
-page2Observer.observe(invitationPage2);
-
-    requestAnimationFrame(() => {
-      invitationPage.classList.add("show-background");
+    // مراقبة الصفحة الثانية
+    const page2Observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        invitationPage2.classList.toggle(
+          "play-sequence",
+          entry.isIntersecting
+        );
+      });
+    }, {
+      threshold: 0.15
     });
+
+    page2Observer.observe(invitationPage2);
 
     window.scrollTo(0, 0);
 
@@ -859,25 +862,37 @@ page2Observer.observe(invitationPage2);
       video.play().catch(() => {});
     }
 
-    // مراقبة ظهور صفحة الدعوة
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        pageVisible = entry.isIntersecting;
+    // مراقبة ظهور واختفاء الصفحة الأولى
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    pageVisible = entry.isIntersecting;
 
-        if (namesReady) {
-          invitationPage.classList.toggle(
-            "show-names",
-            pageVisible
-          );
-        }
-      });
-    }, {
-      threshold: 0.15
-    });
+    // إظهار الخلفية عند ظهور الصفحة
+    if (pageVisible) {
+      invitationPage.classList.add("show-background");
+    }
 
-    observer.observe(invitationPage);
+    // إخفاء الصفحة خلال نصف ثانية عند النزول
+    invitationPage.classList.toggle(
+      "page-hidden",
+      !pageVisible
+    );
 
-    // ظهور الكلام بعد اكتمال ظهور الخلفية
+    // إظهار وإخفاء الأسماء والتاريخ
+    if (namesReady) {
+      invitationPage.classList.toggle(
+        "show-names",
+        pageVisible
+      );
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+observer.observe(invitationPage);
+
+    // تجهيز الكلام بعد ظهور الخلفية
     setTimeout(() => {
       namesReady = true;
 
@@ -889,6 +904,7 @@ page2Observer.observe(invitationPage2);
   }, 2100);
 
 });
+
 </script>
 </body>
 </html>
