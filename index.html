@@ -1264,15 +1264,17 @@ handle.addEventListener("click", () => {
 
   if (isOpening) return;
 
-  isOpening = true;
+isOpening = true;
 
+// صوت طقّة المقبض عند الضغط
 handleSound.currentTime = 0;
 handleSound.play().catch(() => {});
 
+// صوت فتح الباب بعد الطقّة
 setTimeout(() => {
   doorSound.currentTime = 0;
   doorSound.play().catch(() => {});
-}, 250);
+}, 300);
 
 scene.classList.add("open");
 
