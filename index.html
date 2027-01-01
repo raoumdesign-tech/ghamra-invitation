@@ -1263,33 +1263,27 @@ let pageVisible = false;
 handle.addEventListener("click", () => {
 
   if (isOpening) return;
+  isOpening = true;
 
-isOpening = true;
-
-// صوت المقبض عند الضغط
-handleSound.currentTime = 0;
-handleSound.play();
-
-// بدء فك الباب بعد 300ms
-setTimeout(() => {
-  // إيقاف صوت المقبض فورًا
-  handleSound.pause();
+  // تشغيل صوت المقبض
   handleSound.currentTime = 0;
+  handleSound.play();
 
-  // تشغيل صوت فتح الباب
-  doorSound.currentTime = 0;
-  doorSound.play().catch(error => {
-    console.log("Door sound error:", error);
-  });
+  // بعد انتهاء صوت المقبض
+  handleSound.onended = () => {
 
-  // بدء حركة فتح الباب
-  scene.classList.add("open");
+    // بدء حركة فتح الباب
+    scene.classList.add("open");
 
-}, 300);
+    // تشغيل صوت فتح الباب
+    doorSound.currentTime = 0;
+    doorSound.play();
+  };
 
   setTimeout(() => {
     scene.classList.add("entering");
   }, 300);
+
 });
 
   // الانتقال إلى صفحات الدعوة
