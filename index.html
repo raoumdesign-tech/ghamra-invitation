@@ -1095,28 +1095,30 @@ let isOpening = false;
 let namesReady = false;
 let pageVisible = false;
 
+// فتح الباب
 handle.addEventListener("click", () => {
 
   if (isOpening) return;
 
   isOpening = true;
 
-  // فتح الباب
   scene.classList.add("open");
 
   setTimeout(() => {
     scene.classList.add("entering");
   }, 300);
 
-  // الانتقال إلى صفحة الدعوة
+  // الانتقال إلى صفحات الدعوة
   setTimeout(() => {
 
     screen.style.display = "none";
     invitationPage.style.display = "block";
-    document.getElementById("invitationPage2").style.display = "block";
-    document.getElementById("rsvpPage").style.display = "block";
 
     const invitationPage2 = document.getElementById("invitationPage2");
+    const rsvpPage = document.getElementById("rsvpPage");
+
+    invitationPage2.style.display = "block";
+    rsvpPage.style.display = "block";
 
     // مراقبة الصفحة الثانية
     const page2Observer = new IntersectionObserver((entries) => {
@@ -1141,37 +1143,36 @@ handle.addEventListener("click", () => {
       video.play().catch(() => {});
     }
 
-    // مراقبة ظهور واختفاء الصفحة الأولى
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    pageVisible = entry.isIntersecting;
+    // مراقبة الصفحة الأولى
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
 
-    // إظهار الخلفية عند ظهور الصفحة
-    if (pageVisible) {
-      invitationPage.classList.add("show-background");
-    }
+        pageVisible = entry.isIntersecting;
 
-    // إخفاء الصفحة خلال نصف ثانية عند النزول
-    invitationPage.classList.toggle(
-      "page-hidden",
-      !pageVisible
-    );
+        if (pageVisible) {
+          invitationPage.classList.add("show-background");
+        }
 
-    // إظهار وإخفاء الأسماء والتاريخ
-    if (namesReady) {
-      invitationPage.classList.toggle(
-        "show-names",
-        pageVisible
-      );
-    }
-  });
-}, {
-  threshold: 0.15
-});
+        invitationPage.classList.toggle(
+          "page-hidden",
+          !pageVisible
+        );
 
-observer.observe(invitationPage);
+        if (namesReady) {
+          invitationPage.classList.toggle(
+            "show-names",
+            pageVisible
+          );
+        }
 
-    // تجهيز الكلام بعد ظهور الخلفية
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    observer.observe(invitationPage);
+
+    // تجهيز النصوص
     setTimeout(() => {
       namesReady = true;
 
@@ -1184,10 +1185,12 @@ observer.observe(invitationPage);
 
 });
 
+// اختيار الحضور أو الاعتذار
 const rsvpChoices = document.querySelectorAll(".rsvp-choice");
 let selectedResponse = "";
 
 rsvpChoices.forEach(button => {
+
   button.addEventListener("click", () => {
 
     selectedResponse = button.dataset.choice;
@@ -1200,27 +1203,10 @@ rsvpChoices.forEach(button => {
     });
 
   });
+
 });
 
-
-const rsvpChoices = document.querySelectorAll(".rsvp-choice");
-let selectedResponse = "";
-
-rsvpChoices.forEach(button => {
-  button.addEventListener("click", () => {
-
-    selectedResponse = button.dataset.choice;
-
-    rsvpChoices.forEach(choice => {
-      choice.classList.toggle(
-        "selected",
-        choice === button
-      );
-    });
-
-  });
-});
-
+// إرسال الإجابة
 document.getElementById("rsvpSubmit").addEventListener("click", () => {
 
   const guestName = document.getElementById("guestName").value.trim();
@@ -1241,6 +1227,7 @@ document.getElementById("rsvpSubmit").addEventListener("click", () => {
   });
 
 });
+
 
 </script>
 </body>
