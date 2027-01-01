@@ -1246,7 +1246,15 @@ const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
 const invitationPage = document.getElementById("invitationPage");
 const screen = document.querySelector(".screen");
+const handleSound = new Audio("handle-knock.mp3");
+const doorSound = new Audio("wooden-door-open.mp3");
 
+handleSound.preload = "auto";
+doorSound.preload = "auto";
+
+handleSound.volume = 0.8;
+doorSound.volume = 0.7;
+  
 let isOpening = false;
 let namesReady = false;
 let pageVisible = false;
@@ -1258,7 +1266,15 @@ handle.addEventListener("click", () => {
 
   isOpening = true;
 
-  scene.classList.add("open");
+handleSound.currentTime = 0;
+handleSound.play().catch(() => {});
+
+setTimeout(() => {
+  doorSound.currentTime = 0;
+  doorSound.play().catch(() => {});
+}, 250);
+
+scene.classList.add("open");
 
   setTimeout(() => {
     scene.classList.add("entering");
