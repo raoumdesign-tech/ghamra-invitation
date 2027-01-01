@@ -543,7 +543,156 @@ html, body {
   color: #af2849;
   z-index: 20;
 }
-  
+/* =========================
+   حركات الصفحة الثانية
+========================= */
+
+/* الخلفية */
+.page-2-background {
+  opacity: 0;
+}
+
+.invitation-page-2.play-sequence .page-2-background {
+  animation: page2FadeIn 0.5s ease forwards;
+}
+
+/* الأسطر من 1 إلى 6 */
+.invitation-page-2.play-sequence .text-1 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 0.8s;
+}
+
+.invitation-page-2.play-sequence .text-2 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 0.9s;
+}
+
+.invitation-page-2.play-sequence .text-3 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 1s;
+}
+
+.invitation-page-2.play-sequence .text-4 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 1.1s;
+}
+
+.invitation-page-2.play-sequence .text-5 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 1.2s;
+}
+
+.invitation-page-2.play-sequence .text-6 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 1.3s;
+}
+
+/* اسم رهف: تكبير مع تغبيش ثم وضوح */
+.page-2-rahaf {
+  opacity: 0;
+}
+
+.invitation-page-2.play-sequence .page-2-rahaf {
+  animation: page2NameIn 0.5s ease-out forwards;
+  animation-delay: 1.8s;
+}
+
+/* السطر السابع */
+.invitation-page-2.play-sequence .text-7 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 2.6s;
+}
+
+/* التاريخ: الأسطر 8 إلى 10 */
+.invitation-page-2.play-sequence .text-8,
+.invitation-page-2.play-sequence .text-9,
+.invitation-page-2.play-sequence .text-10 {
+  animation: page2TextIn 0.1s ease forwards;
+  animation-delay: 2.8s;
+}
+
+/* أيقونة الموقع والسطران 11 و12 */
+.location-icon {
+  opacity: 0;
+}
+
+.invitation-page-2.play-sequence .location-icon,
+.invitation-page-2.play-sequence .text-11,
+.invitation-page-2.play-sequence .text-12 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 3s;
+}
+
+/* أيقونة الاستقبال والسطران 13 و14 */
+.reception-icon {
+  opacity: 0;
+}
+
+.invitation-page-2.play-sequence .reception-icon,
+.invitation-page-2.play-sequence .text-13,
+.invitation-page-2.play-sequence .text-14 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 3.2s;
+}
+
+/* أيقونة الزفة المدينية والسطران 15 و16 */
+.madani-zaffa-icon {
+  opacity: 0;
+}
+
+.invitation-page-2.play-sequence .madani-zaffa-icon,
+.invitation-page-2.play-sequence .text-15,
+.invitation-page-2.play-sequence .text-16 {
+  animation: page2TextIn 0.2s ease forwards;
+  animation-delay: 3.4s;
+}
+
+/* حركة ظهور الخلفية */
+@keyframes page2FadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* حركة ظهور النصوص والأيقونات */
+@keyframes page2TextIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* حركة اسم رهف */
+@keyframes page2NameIn {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+/* إخفاء العناصر عند مغادرة الصفحة */
+.invitation-page-2:not(.play-sequence) .page-2-background,
+.invitation-page-2:not(.play-sequence) .page-2-rahaf,
+.invitation-page-2:not(.play-sequence) .location-icon,
+.invitation-page-2:not(.play-sequence) .reception-icon,
+.invitation-page-2:not(.play-sequence) .madani-zaffa-icon,
+.invitation-page-2:not(.play-sequence) .page-2-text {
+  opacity: 0;
+  animation: none;
+} 
 </style>
 </head>
 
@@ -695,6 +844,21 @@ handle.addEventListener("click", () => {
     screen.style.display = "none";
     invitationPage.style.display = "block";
     document.getElementById("invitationPage2").style.display = "block";
+
+    const invitationPage2 = document.getElementById("invitationPage2");
+
+const page2Observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    invitationPage2.classList.toggle(
+      "play-sequence",
+      entry.isIntersecting
+    );
+  });
+}, {
+  threshold: 0.15
+});
+
+page2Observer.observe(invitationPage2);
 
     requestAnimationFrame(() => {
       invitationPage.classList.add("show-background");
