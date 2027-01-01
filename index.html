@@ -902,6 +902,7 @@ html, body {
 ========================= */
 
 /* إخفاء عناصر الصفحة قبل الوصول إليها */
+.rsvp-page .rsvp-background,
 .rsvp-page .rsvp-text-1,
 .rsvp-page .rsvp-person,
 .rsvp-page .rsvp-name-container,
@@ -914,6 +915,10 @@ html, body {
   animation: none;
 }
 
+.rsvp-page.play-rsvp .rsvp-background {
+  animation: blurToClear 1s ease forwards;
+}
+  
 /* ظهور العنوان أولاً */
 .rsvp-page.play-rsvp .rsvp-text-1 {
   animation: blurToClear 1.2s ease forwards;
@@ -933,6 +938,10 @@ html, body {
   animation: blurToClear 1.2s ease 3s forwards;
 }
 
+.rsvp-page:not(.play-rsvp) .rsvp-background {
+  animation: clearToBlur 0.5s ease forwards;
+}
+  
 /* اختفاء عناصر الصفحة عند مغادرتها */
 .rsvp-page:not(.play-rsvp) .rsvp-text-1,
 .rsvp-page:not(.play-rsvp) .rsvp-person,
@@ -944,19 +953,28 @@ html, body {
   animation: clearToBlur 0.5s ease forwards;
 }
 
-/* علامة الصح ورسالة الشكر */
+/* حالة إرسال التأكيد */
+.rsvp-submit-button .submit-icon,
+.rsvp-submit-button .rsvp-success-icon {
+  position: absolute;
+}
+
 .rsvp-submit-button .rsvp-success-icon,
 .rsvp-submit-button .rsvp-thank-you {
   display: none;
 }
 
-.rsvp-submit-button.sent .submit-icon {
+.rsvp-submit-button.sent .submit-icon,
+.rsvp-submit-button.sent .submit-label {
   display: none;
 }
 
-.rsvp-submit-button.sent .rsvp-success-icon,
-.rsvp-submit-button.sent .rsvp-thank-you {
+.rsvp-submit-button.sent .rsvp-success-icon {
   display: block;
+}
+
+.rsvp-submit-button.sent .rsvp-thank-you {
+  display: flex;
 }
 
 </style>
