@@ -33,7 +33,7 @@ html, body {
   min-height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  background: #eee5d6;
+  background: ##dbc4ae;
 }
   
 .screen {
@@ -568,6 +568,20 @@ html, body {
   font-size: 4cqw;
   color: #af2849;
 }
+
+.design-rights {
+  position: absolute;
+  left: 0;
+  bottom: 1.5%;
+  width: 100%;
+  text-align: center;
+  font-family: "Katibeh", cursive;
+  font-size: 2.7818cqw;
+  color: #af2849;
+  text-decoration: none;
+  z-index: 23;
+  cursor: pointer;
+}
 /* =========================
    حركات الصفحة الثانية
 ========================= */
@@ -647,6 +661,15 @@ html, body {
   animation: blurToClear 1s ease 6.5s forwards;
 }
 
+.design-rights {
+  opacity: 0;
+  filter: blur(12px);
+}
+
+.invitation-page-2.play-sequence .design-rights {
+  animation: blurToClear 1s ease 7s forwards;
+}
+
 /* حركة الظهور مثل الصفحة الأولى */
 @keyframes blurToClear {
   from {
@@ -666,9 +689,11 @@ html, body {
 .invitation-page-2:not(.play-sequence) .page-2-text,
 .invitation-page-2:not(.play-sequence) .location-icon,
 .invitation-page-2:not(.play-sequence) .reception-icon,
-.invitation-page-2:not(.play-sequence) .madani-zaffa-icon {
+.invitation-page-2:not(.play-sequence) .madani-zaffa-icon
+.invitation-page-2:not(.play-sequence) .design-rights {
   animation: clearToBlur 0.5s ease forwards;
 }
+
 
 @keyframes clearToBlur {
   from {
@@ -931,7 +956,7 @@ html, body {
   
 /* ظهور العنوان أولاً */
 .rsvp-page.play-rsvp .rsvp-text-1 {
-  animation: blurToClear 1.2s ease forwards;
+  animation: blurToClear 1.5s ease forwards;
 }
 
 /* ظهور جميع خانات التأكيد معًا */
@@ -940,12 +965,12 @@ html, body {
 .rsvp-page.play-rsvp .rsvp-text-2,
 .rsvp-page.play-rsvp .rsvp-choice,
 .rsvp-page.play-rsvp .rsvp-submit-button {
-  animation: blurToClear 1.2s ease 1.5s forwards;
+  animation: blurToClear 1.5s ease 2s forwards;
 }
 
 /* ظهور صورة نتشرف بحضوركم أخيرًا */
 .rsvp-page.play-rsvp .rsvp-welcome {
-  animation: blurToClear 1.2s ease 3s forwards;
+  animation: blurToClear 1.5s ease 2.5s forwards;
 }
 
 .rsvp-page:not(.play-rsvp) .rsvp-background {
@@ -1007,6 +1032,7 @@ html, body {
   align-items: center;
   justify-content: center;
   color: #602a13;
+  font-family: "Katibeh", cursive;
   font-size: 2.928cqw;
   white-space: nowrap;
 }
@@ -1139,6 +1165,13 @@ html, body {
   <p class="page-2-text text-17">الدعوة شخصيــــــة</p>
   
   <p class="page-2-text text-18">الرجـــــــــــاء تأكيــــــد الحضــــور في الأسفل</p>
+
+  <a class="design-rights"
+   href="https://www.tiktok.com/@raoum.design"
+   target="_blank"
+   rel="noopener noreferrer">
+    @RAOUM.DESIGN
+  </a>
   
 </main>
 
