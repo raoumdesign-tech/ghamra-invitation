@@ -804,8 +804,8 @@ html, body {
 }
 
 .rsvp-text-4 {
-  top: 10%;
-  height: 40%;
+  top: 0%;
+  height: 100%;
 }
 
 /* شكل الزر عند الاختيار */
@@ -895,6 +895,68 @@ html, body {
   width: 63.7042%;
   height: 8.4575%;
   z-index: 6;
+}
+
+/* =========================
+   حركات الصفحة الثالثة
+========================= */
+
+/* إخفاء عناصر الصفحة قبل الوصول إليها */
+.rsvp-page .rsvp-text-1,
+.rsvp-page .rsvp-person,
+.rsvp-page .rsvp-name-container,
+.rsvp-page .rsvp-text-2,
+.rsvp-page .rsvp-choice,
+.rsvp-page .rsvp-submit-button,
+.rsvp-page .rsvp-welcome {
+  opacity: 0;
+  filter: blur(12px);
+  animation: none;
+}
+
+/* ظهور العنوان أولاً */
+.rsvp-page.play-rsvp .rsvp-text-1 {
+  animation: blurToClear 1.2s ease forwards;
+}
+
+/* ظهور جميع خانات التأكيد معًا */
+.rsvp-page.play-rsvp .rsvp-person,
+.rsvp-page.play-rsvp .rsvp-name-container,
+.rsvp-page.play-rsvp .rsvp-text-2,
+.rsvp-page.play-rsvp .rsvp-choice,
+.rsvp-page.play-rsvp .rsvp-submit-button {
+  animation: blurToClear 1.2s ease 1.5s forwards;
+}
+
+/* ظهور صورة نتشرف بحضوركم أخيرًا */
+.rsvp-page.play-rsvp .rsvp-welcome {
+  animation: blurToClear 1.2s ease 3s forwards;
+}
+
+/* اختفاء عناصر الصفحة عند مغادرتها */
+.rsvp-page:not(.play-rsvp) .rsvp-text-1,
+.rsvp-page:not(.play-rsvp) .rsvp-person,
+.rsvp-page:not(.play-rsvp) .rsvp-name-container,
+.rsvp-page:not(.play-rsvp) .rsvp-text-2,
+.rsvp-page:not(.play-rsvp) .rsvp-choice,
+.rsvp-page:not(.play-rsvp) .rsvp-submit-button,
+.rsvp-page:not(.play-rsvp) .rsvp-welcome {
+  animation: clearToBlur 0.5s ease forwards;
+}
+
+/* علامة الصح ورسالة الشكر */
+.rsvp-submit-button .rsvp-success-icon,
+.rsvp-submit-button .rsvp-thank-you {
+  display: none;
+}
+
+.rsvp-submit-button.sent .submit-icon {
+  display: none;
+}
+
+.rsvp-submit-button.sent .rsvp-success-icon,
+.rsvp-submit-button.sent .rsvp-thank-you {
+  display: block;
 }
 
 </style>
@@ -1069,10 +1131,19 @@ html, body {
   </button>
 
   <!-- إرسال -->
-  <button id="rsvpSubmit" class="rsvp-submit-button" type="button">
-    <img src="submit-icon.png" alt="">
-    <span class="rsvp-text rsvp-text-6">إرسال</span>
-  </button>
+<button id="rsvpSubmit" class="rsvp-submit-button" type="button">
+
+  <img class="submit-icon" src="submit-icon.png" alt="">
+
+  <img class="rsvp-success-icon" src="success-icon.png" alt="تم التأكيد">
+
+  <span class="rsvp-text rsvp-text-6 submit-label">إرسال</span>
+
+  <span class="rsvp-text rsvp-text-6 rsvp-thank-you">
+    شكرًا لاهتمامكم
+  </span>
+
+</button>
 
   <!-- نتشرف بحضوركم -->
   <img class="rsvp-welcome" src="welcome-text.png" alt="">
@@ -1128,6 +1199,20 @@ handle.addEventListener("click", () => {
 
     page2Observer.observe(invitationPage2);
 
+    // مراقبة صفحة تأكيد الحضور
+const rsvpObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    rsvpPage.classList.toggle(
+      "play-rsvp",
+      entry.isIntersecting
+    );
+  });
+}, {
+  threshold: 0.15
+});
+
+rsvpObserver.observe(rsvpPage);
+    
     window.scrollTo(0, 0);
 
     // تشغيل الفيديو
@@ -1214,6 +1299,12 @@ document.getElementById("rsvpSubmit").addEventListener("click", () => {
     alert("فضلاً اختاري تأكيد الحضور أو الاعتذار");
     return;
   }
+
+  const submitButton = document.getElementById("rsvpSubmit");
+
+  // إظهار حالة التأكيد
+  submitButton.classList.add("sent");
+  submitButton.disabled = true;
 
   console.log({
     name: guestName,
