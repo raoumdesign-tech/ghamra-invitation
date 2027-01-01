@@ -547,7 +547,7 @@ html, body {
    حركات الصفحة الثانية
 ========================= */
 
-/* إخفاء العناصر قبل بدء التسلسل */
+/* إخفاء جميع العناصر قبل بدء الحركة */
 .invitation-page-2 .page-2-background,
 .invitation-page-2 .page-2-rahaf,
 .invitation-page-2 .page-2-text,
@@ -564,53 +564,52 @@ html, body {
   animation: blurToClear 1.5s ease forwards;
 }
 
-/* الأسطر 1 إلى 6 */
-.invitation-page-2.play-sequence .text-1 { animation: blurToClear 1.2s ease 2s forwards; }
-.invitation-page-2.play-sequence .text-2 { animation: blurToClear 1.2s ease 2.6s forwards; }
-.invitation-page-2.play-sequence .text-3 { animation: blurToClear 1.2s ease 3.2s forwards; }
-.invitation-page-2.play-sequence .text-4 { animation: blurToClear 1.2s ease 3.8s forwards; }
-.invitation-page-2.play-sequence .text-5 { animation: blurToClear 1.2s ease 4.4s forwards; }
-.invitation-page-2.play-sequence .text-6 { animation: blurToClear 1.2s ease 5s forwards; }
+/* السطران 1 و2 معًا */
+.invitation-page-2.play-sequence .text-1,
+.invitation-page-2.play-sequence .text-2 {
+  animation: blurToClear 1s ease 1.5s forwards;
+}
+
+/* السطران 3 و4 معًا */
+.invitation-page-2.play-sequence .text-3,
+.invitation-page-2.play-sequence .text-4 {
+  animation: blurToClear 1s ease 3s forwards;
+}
+
+/* السطران 5 و6 معًا */
+.invitation-page-2.play-sequence .text-5,
+.invitation-page-2.play-sequence .text-6 {
+  animation: blurToClear 1s ease 4.5s forwards;
+}
 
 /* اسم رهف */
 .invitation-page-2.play-sequence .page-2-rahaf {
-  animation: blurToClear 1.2s ease 6.2s forwards;
+  animation: blurToClear 2s ease 6.5s forwards;
 }
 
-/* السطر السابع */
-.invitation-page-2.play-sequence .text-7 {
-  animation: blurToClear 1.2s ease 7.4s forwards;
-}
-
-/* التاريخ */
+/* الأسطر من 7 إلى 10 معًا */
+.invitation-page-2.play-sequence .text-7,
 .invitation-page-2.play-sequence .text-8,
 .invitation-page-2.play-sequence .text-9,
 .invitation-page-2.play-sequence .text-10 {
-  animation: blurToClear 1.2s ease 8.6s forwards;
+  animation: blurToClear 1s ease 9.5s forwards;
 }
 
-/* الموقع */
-.invitation-page-2.play-sequence .location-icon,
-.invitation-page-2.play-sequence .text-11,
-.invitation-page-2.play-sequence .text-12 {
-  animation: blurToClear 1.2s ease 10s forwards;
-}
-
-/* الاستقبال */
+/* أيقونة الاستقبال والسطران 13 و14 */
 .invitation-page-2.play-sequence .reception-icon,
 .invitation-page-2.play-sequence .text-13,
 .invitation-page-2.play-sequence .text-14 {
-  animation: blurToClear 1.2s ease 11.4s forwards;
+  animation: blurToClear 1s ease 11s forwards;
 }
 
-/* الزفة المدينية */
+/* أيقونة الزفة المدينية والسطران 15 و16 */
 .invitation-page-2.play-sequence .madani-zaffa-icon,
 .invitation-page-2.play-sequence .text-15,
 .invitation-page-2.play-sequence .text-16 {
-  animation: blurToClear 1.2s ease 12.8s forwards;
+  animation: blurToClear 1s ease 12.5s forwards;
 }
 
-/* ظهور تدريجي فقط */
+/* حركة الظهور */
 @keyframes blurToClear {
   from {
     opacity: 0;
