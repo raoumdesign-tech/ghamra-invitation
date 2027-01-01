@@ -1264,28 +1264,32 @@ handle.addEventListener("click", () => {
 
   if (isOpening) return;
 
-  isOpening = true;
+isOpening = true;
 
-  // تشغيل صوت المقبض أولاً
+// صوت المقبض عند الضغط
+handleSound.currentTime = 0;
+handleSound.play();
+
+// بدء فك الباب بعد 300ms
+setTimeout(() => {
+  // إيقاف صوت المقبض فورًا
+  handleSound.pause();
   handleSound.currentTime = 0;
-  handleSound.play();
 
-  // انتظار انتهاء صوت المقبض ثم بدء فتح الباب
-  handleSound.onended = () => {
-    scene.classList.add("open");
+  // تشغيل صوت فتح الباب
+  doorSound.currentTime = 0;
+  doorSound.play().catch(error => {
+    console.log("Door sound error:", error);
+  });
 
-    doorSound.currentTime = 0;
-    doorSound.play().catch(error => {
-      console.log("Door sound error:", error);
-    });
-  };
+  // بدء حركة فتح الباب
+  scene.classList.add("open");
+
+}, 300);
 
   setTimeout(() => {
     scene.classList.add("entering");
   }, 300);
-
-  // اتركي كود الانتقال الحالي هنا كما هو
-
 });
 
   // الانتقال إلى صفحات الدعوة
