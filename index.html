@@ -1321,8 +1321,7 @@ rsvpChoices.forEach(button => {
 });
 
 // إرسال الإجابة
-document.getElementById("rsvpSubmit").addEventListener("click", () => {
-
+document.getElementById("rsvpSubmit").addEventListener("click", async () => {
   const guestName = document.getElementById("guestName").value.trim();
 
   if (!guestName) {
@@ -1337,15 +1336,22 @@ document.getElementById("rsvpSubmit").addEventListener("click", () => {
 
   const submitButton = document.getElementById("rsvpSubmit");
 
-  // إظهار حالة التأكيد
-  submitButton.classList.add("sent");
-  submitButton.disabled = true;
+  try {
+    await fetch("https://script.google.com/macros/s/AKfycbwSN0IeI9NdEUmLRukofBIGAu182sNjG3G5CzBXRAETvkHhHx9DD63Y6nXMVg7K4rpv_A/exec", {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams({
+        name: guestName,
+        response: selectedResponse
+      })
+    });
 
-  console.log({
-    name: guestName,
-    response: selectedResponse
-  });
+    submitButton.classList.add("sent");
+    submitButton.disabled = true;
 
+  } catch (error) {
+    alert("تعذر إرسال التأكيد، حاولي مرة أخرى");
+  }
 });
 
 
