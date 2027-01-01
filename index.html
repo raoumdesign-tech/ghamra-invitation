@@ -547,139 +547,92 @@ html, body {
    حركات الصفحة الثانية
 ========================= */
 
-/* الخلفية */
-.page-2-background {
+/* إخفاء عناصر الصفحة الثانية قبل بدء الحركة */
+.invitation-page-2 .page-2-background,
+.invitation-page-2 .page-2-rahaf,
+.invitation-page-2 .page-2-text,
+.invitation-page-2 .location-icon,
+.invitation-page-2 .reception-icon,
+.invitation-page-2 .madani-zaffa-icon {
   opacity: 0;
+  animation: none;
 }
 
+/* الخلفية */
 .invitation-page-2.play-sequence .page-2-background {
-  animation: page2FadeIn 0.5s ease forwards;
+  animation: page2Fade 0.5s ease forwards;
 }
 
 /* الأسطر من 1 إلى 6 */
 .invitation-page-2.play-sequence .text-1 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 0.8s;
+  animation: page2Fade 1.2s ease 0.8s forwards;
 }
 
 .invitation-page-2.play-sequence .text-2 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 0.9s;
+  animation: page2Fade 1.2s ease 0.9s forwards;
 }
 
 .invitation-page-2.play-sequence .text-3 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 1s;
+  animation: page2Fade 1.2s ease 1s forwards;
 }
 
 .invitation-page-2.play-sequence .text-4 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 1.1s;
+  animation: page2Fade 1.2s ease 1.1s forwards;
 }
 
 .invitation-page-2.play-sequence .text-5 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 1.2s;
+  animation: page2Fade 1.2s ease 1.2s forwards;
 }
 
 .invitation-page-2.play-sequence .text-6 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 1.3s;
+  animation: page2Fade 1.2s ease 1.3s forwards;
 }
 
-/* اسم رهف: تكبير مع تغبيش ثم وضوح */
-.page-2-rahaf {
-  opacity: 0;
-}
-
+/* اسم رهف */
 .invitation-page-2.play-sequence .page-2-rahaf {
-  animation: page2NameIn 0.5s ease-out forwards;
-  animation-delay: 1.8s;
+  animation: page2Fade 1.2s ease 2.8s forwards;
 }
 
 /* السطر السابع */
 .invitation-page-2.play-sequence .text-7 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 2.6s;
+  animation: page2Fade 1.2s ease 3.6s forwards;
 }
 
-/* التاريخ: الأسطر 8 إلى 10 */
+/* التاريخ */
 .invitation-page-2.play-sequence .text-8,
 .invitation-page-2.play-sequence .text-9,
 .invitation-page-2.play-sequence .text-10 {
-  animation: page2TextIn 0.1s ease forwards;
-  animation-delay: 2.8s;
+  animation: page2Fade 1.2s ease 3.8s forwards;
 }
 
-/* أيقونة الموقع والسطران 11 و12 */
-.location-icon {
-  opacity: 0;
-}
-
+/* الموقع */
 .invitation-page-2.play-sequence .location-icon,
 .invitation-page-2.play-sequence .text-11,
 .invitation-page-2.play-sequence .text-12 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 3s;
+  animation: page2Fade 1.2s ease 4.8s forwards;
 }
 
-/* أيقونة الاستقبال والسطران 13 و14 */
-.reception-icon {
-  opacity: 0;
-}
-
+/* الاستقبال */
 .invitation-page-2.play-sequence .reception-icon,
 .invitation-page-2.play-sequence .text-13,
 .invitation-page-2.play-sequence .text-14 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 3.2s;
+  animation: page2Fade 1.2s ease 5.8s forwards;
 }
 
-/* أيقونة الزفة المدينية والسطران 15 و16 */
-.madani-zaffa-icon {
-  opacity: 0;
-}
-
+/* الزفة المدينية */
 .invitation-page-2.play-sequence .madani-zaffa-icon,
 .invitation-page-2.play-sequence .text-15,
 .invitation-page-2.play-sequence .text-16 {
-  animation: page2TextIn 0.2s ease forwards;
-  animation-delay: 3.4s;
+  animation: page2Fade 1.2s ease 6.8s forwards;
 }
 
-/* حركة ظهور الخلفية */
-@keyframes page2FadeIn {
+/* ظهور تدريجي فقط */
+@keyframes page2Fade {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
-  }
-}
-
-/* حركة ظهور النصوص والأيقونات */
-@keyframes page2TextIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* حركة اسم رهف */
-@keyframes page2NameIn {
-  from {
-    opacity: 0;
-    filter: blur(12px);
-    transform: scale(0.7);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: scale(1);
   }
 }
 
