@@ -681,6 +681,208 @@ html, body {
   }
 }
 
+/* =========================
+   الصفحة الثالثة
+========================= */
+
+.rsvp-page {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 1366px;
+  aspect-ratio: 1366 / 2671;
+  margin: 0 auto;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.rsvp-page img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.rsvp-background {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100% !important;
+  z-index: 0;
+}
+
+.person-icon {
+  left: 73.6603%;
+  top: 48.7645%;
+  width: 3.4261%;
+  z-index: 1;
+}
+
+.name-field {
+  left: 17.1523%;
+  top: 48.0344%;
+  width: 46.4275%;
+  z-index: 3;
+}
+
+.welcome-text {
+  left: 18.1479%;
+  top: 77.8398%;
+  width: 63.7042%;
+  z-index: 6;
+}
+
+.rsvp-text {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Katibeh", sans-serif;
+  font-weight: 400;
+  white-space: nowrap;
+  direction: rtl;
+  padding: 0;
+  margin: 0;
+}
+
+.text-1 {
+  left: 20.9004%;
+  top: 36.6005%;
+  width: 58.1918%;
+  height: 4.167%;
+  font-size: 5.1245cqw;
+  color: #951534;
+  z-index: 7;
+}
+
+.text-2 {
+  left: 59.4949%;
+  top: 49.0116%;
+  width: 14.1654%;
+  height: 2.3699%;
+  font-size: 2.9283cqw;
+  color: #602a13;
+  z-index: 8;
+}
+
+.guest-name {
+  position: absolute;
+  left: 19%;
+  top: 48.15%;
+  width: 38%;
+  height: 3.9%;
+  z-index: 9;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "Katibeh", sans-serif;
+  font-size: 3cqw;
+  color: #602a13;
+  text-align: center;
+  direction: rtl;
+}
+
+.rsvp-choice {
+  position: absolute;
+  left: 25.0586%;
+  width: 49.8829%;
+  height: 6.5668%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.rsvp-choice img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.attend-choice {
+  top: 52.9876%;
+}
+
+.decline-choice {
+  top: 60.2097%;
+}
+
+.text-3 {
+  left: 32.6501%;
+  top: 55.2003%;
+  width: 34.6999%;
+  height: 2.3699%;
+  font-size: 2.9283cqw;
+  color: #602a13;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.text-4 {
+  left: 32.6501%;
+  top: 61.4639%;
+  width: 34.6999%;
+  height: 2.3699%;
+  font-size: 2.9283cqw;
+  color: #602a13;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.text-5 {
+  left: 32.6501%;
+  top: 63.1486%;
+  width: 34.6999%;
+  height: 2.3699%;
+  font-size: 2.9283cqw;
+  color: #602a13;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.rsvp-choice .rsvp-text {
+  position: absolute;
+}
+
+.rsvp-choice.selected img {
+  filter: brightness(0.65) sepia(0.5) saturate(1.5);
+}
+
+.rsvp-choice.selected .rsvp-text {
+  color: #fff;
+}
+
+.rsvp-submit {
+  position: absolute;
+  left: 26.2152%;
+  top: 68.3826%;
+  width: 5.3807%;
+  height: 1.9918%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 12;
+}
+
+.rsvp-submit img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.text-6 {
+  left: 31.5959%;
+  top: 68.611%;
+  width: 7.3426%;
+  height: 2.3699%;
+  font-size: 2.9283cqw;
+  color: #602a13;
+  z-index: 13;
+  pointer-events: none;
+}
 </style>
 </head>
 
@@ -807,6 +1009,48 @@ html, body {
   
 </main>
 
+<main class="rsvp-page" id="rsvpPage">
+
+  <img class="rsvp-background" src="rsvp-background.png" alt="">
+
+  <img class="person-icon" src="person-icon.png" alt="">
+
+  <img class="name-field" src="name-field.png" alt="">
+
+  <label class="rsvp-text text-1">
+    يَسْعَدُنَا تَأْكِيدُ حُضُورِكُمْ
+  </label>
+
+  <label class="rsvp-text text-2">الأسم الكريم:</label>
+
+  <input
+    class="guest-name"
+    id="guestName"
+    type="text"
+    autocomplete="name"
+    aria-label="الاسم الكريم"
+  >
+
+  <button class="rsvp-choice attend-choice" type="button" data-choice="attend">
+    <img src="attend-button.png" alt="">
+    <span class="rsvp-text text-3">بكل الحب أوكد حضوري</span>
+  </button>
+
+  <button class="rsvp-choice decline-choice" type="button" data-choice="decline">
+    <img src="decline-button.png" alt="">
+    <span class="rsvp-text text-4">اعتذر عن الحضور،</span>
+    <span class="rsvp-text text-5">دعوتي لكم بالتوفيق</span>
+  </button>
+
+  <button class="rsvp-submit" id="rsvpSubmit" type="button">
+    <img src="submit-icon.png" alt="">
+    <span class="rsvp-text text-6">إرسال</span>
+  </button>
+
+  <img class="welcome-text" src="welcome-text.png" alt="نتشرف بحضوركم">
+
+</main>
+  
 <script>
 const scene = document.getElementById("scene");
 const handle = document.getElementById("handle");
@@ -902,6 +1146,46 @@ observer.observe(invitationPage);
     }, 2500);
 
   }, 2100);
+
+});
+
+const rsvpChoices = document.querySelectorAll(".rsvp-choice");
+let selectedResponse = "";
+
+rsvpChoices.forEach(button => {
+  button.addEventListener("click", () => {
+
+    selectedResponse = button.dataset.choice;
+
+    rsvpChoices.forEach(choice => {
+      choice.classList.toggle(
+        "selected",
+        choice === button
+      );
+    });
+
+  });
+});
+
+document.getElementById("rsvpSubmit").addEventListener("click", () => {
+
+  const guestName = document.getElementById("guestName").value.trim();
+
+  if (!guestName) {
+    alert("فضلاً اكتبي الاسم الكريم");
+    return;
+  }
+
+  if (!selectedResponse) {
+    alert("فضلاً اختاري تأكيد الحضور أو الاعتذار");
+    return;
+  }
+
+  // ربط Google Sheets سنضيفه في الخطوة القادمة
+  console.log({
+    name: guestName,
+    response: selectedResponse
+  });
 
 });
 
