@@ -592,18 +592,18 @@ html, body {
 /* السطران 3 و4 */
 .invitation-page-2.play-sequence .text-3,
 .invitation-page-2.play-sequence .text-4 {
-  animation: blurToClear 1s ease 3s forwards;
+  animation: blurToClear 1s ease 2.5s forwards;
 }
 
 /* السطران 5 و6 */
 .invitation-page-2.play-sequence .text-5,
 .invitation-page-2.play-sequence .text-6 {
-  animation: blurToClear 1s ease 4.5s forwards;
+  animation: blurToClear 1s ease 3.5s forwards;
 }
 
 /* اسم رهف */
 .invitation-page-2.play-sequence .page-2-rahaf {
-  animation: blurToClear 2s ease 6.5s forwards;
+  animation: blurToClear 2s ease 5s forwards;
 }
 
 /* الأسطر 7 إلى 10 */
@@ -611,34 +611,34 @@ html, body {
 .invitation-page-2.play-sequence .text-8,
 .invitation-page-2.play-sequence .text-9,
 .invitation-page-2.play-sequence .text-10 {
-  animation: blurToClear 1s ease 9.5s forwards;
+  animation: blurToClear 1s ease 6.5s forwards;
 }
 
 /* الموقع مع السطرين 11 و12 */
 .invitation-page-2.play-sequence .location-icon,
 .invitation-page-2.play-sequence .text-11,
 .invitation-page-2.play-sequence .text-12 {
-  animation: blurToClear 1s ease 11s forwards;
+  animation: blurToClear 1s ease 7.5s forwards;
 }
 
 /* الاستقبال مع السطرين 13 و14 */
 .invitation-page-2.play-sequence .reception-icon,
 .invitation-page-2.play-sequence .text-13,
 .invitation-page-2.play-sequence .text-14 {
-  animation: blurToClear 1s ease 12.5s forwards;
+  animation: blurToClear 1s ease 8.5s forwards;
 }
 
 /* الزفة المدينية مع السطرين 15 و16 */
 .invitation-page-2.play-sequence .madani-zaffa-icon,
 .invitation-page-2.play-sequence .text-15,
 .invitation-page-2.play-sequence .text-16 {
-  animation: blurToClear 1s ease 14s forwards;
+  animation: blurToClear 1s ease 9.5s forwards;
 }
 
   /* السطران 17 و 18  */
 .invitation-page-2.play-sequence .text-17,
 .invitation-page-2.play-sequence .text-18 {
-  animation: blurToClear 1s ease 15.5s forwards;
+  animation: blurToClear 1s ease 10.5s forwards;
 }
 
 /* حركة الظهور مثل الصفحة الأولى */
@@ -654,16 +654,27 @@ html, body {
   }
 }
   
-/* إخفاء العناصر عند مغادرة الصفحة */
+/* اختفاء الصفحة تدريجيًا عند مغادرتها */
 .invitation-page-2:not(.play-sequence) .page-2-background,
 .invitation-page-2:not(.play-sequence) .page-2-rahaf,
+.invitation-page-2:not(.play-sequence) .page-2-text,
 .invitation-page-2:not(.play-sequence) .location-icon,
 .invitation-page-2:not(.play-sequence) .reception-icon,
-.invitation-page-2:not(.play-sequence) .madani-zaffa-icon,
-.invitation-page-2:not(.play-sequence) .page-2-text {
-  opacity: 0;
-  animation: none;
-} 
+.invitation-page-2:not(.play-sequence) .madani-zaffa-icon {
+  animation: clearToBlur 0.5s ease forwards;
+}
+
+@keyframes clearToBlur {
+  from {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    filter: blur(12px);
+  }
+}
+
 </style>
 </head>
 
