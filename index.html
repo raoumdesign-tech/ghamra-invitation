@@ -992,7 +992,30 @@ html, body {
 .rsvp-page {
   background-color: #eee5d6;
 }
-  
+
+/* حالة انتظار الإرسال */
+.rsvp-submit-button.sending .submit-icon,
+.rsvp-submit-button.sending .submit-label {
+  display: none;
+}
+
+.rsvp-submit-button.sending::after {
+  content: "جاري الإرسال...";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #602a13;
+  font-size: 2.928cqw;
+  white-space: nowrap;
+}
+
+/* حالة نجاح الإرسال */
+.rsvp-submit-button.sent::after {
+  display: none;
+}
+
 </style>
 </head>
 
@@ -1333,24 +1356,29 @@ document.getElementById("rsvpSubmit").addEventListener("click", async () => {
     return;
   }
 
-  const submitButton = document.getElementById("rsvpSubmit");
+const submitButton = document.getElementById("rsvpSubmit");
 
-  try {
-    await fetch("https://script.google.com/macros/s/AKfycbwSN0IeI9NdEUmLRukofBIGAu182sNjG3G5CzBXRAETvkHhHx9DD63Y6nXMVg7K4rpv_A/exec", {
-      method: "POST",
-      mode: "no-cors",
-      body: new URLSearchParams({
-        name: guestName,
-        response: selectedResponse
-      })
-    });
+submitButton.classList.add("sending");
+submitButton.disabled = true;
 
-    submitButton.classList.add("sent");
-    submitButton.disabled = true;
+try {
+  await fetch("https://script.google.com/macros/s/AKfycbwSN0IeI9NdEUmLRukofBIGAu182sNjG3G5CzBXRAETvkHhHx9DD63Y6nXMVg7K4rpv_A/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({
+      name: guestName,
+      response: selectedResponse
+    })
+  });
 
-  } catch (error) {
-    alert("تعذر إرسال التأكيد، حاولي مرة أخرى");
-  }
+  submitButton.classList.remove("sending");
+  submitButton.classList.add("sent");
+
+} catch (error) {
+  submitButton.classList.remove("sending");
+  submitButton.disabled = false;
+  alert("تعذر إرسال التأكيد، حاولي مرة أخرى");
+}
 });
 
 
