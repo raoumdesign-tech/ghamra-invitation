@@ -749,8 +749,9 @@ html, body {
   text-align: center;
   direction: rtl;
   font-family: "Katibeh", sans-serif;
-  font-size: 30px;
-  color: #602a13;
+  font-size: 2.928cqw;
+  font-weight: 400;
+  color: #951534;
   z-index: 2;
 }
 
@@ -812,18 +813,19 @@ html, body {
   height: 40%;
 }
 
-/* شكل الزر المختار */
+/* شكل الزر عند الاختيار */
 .rsvp-choice.selected {
-  background: #34452d;
-  border-radius: 12px;
+  background: transparent;
 }
 
 .rsvp-choice.selected img {
-  opacity: 0;
+  opacity: 1;
+  filter: brightness(0.55) sepia(0.5) saturate(1.8) hue-rotate(35deg);
 }
 
 .rsvp-choice.selected .rsvp-text {
   color: #ffffff;
+  z-index: 2;
 }
 
 /* زر الإرسال */
