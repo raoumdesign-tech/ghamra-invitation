@@ -372,6 +372,24 @@ html, body {
   z-index: 3;
 }
 
+.no-photography-icon {
+  position: absolute;
+  left: 54.0849%;
+  top: 75.2265%;
+  width: 11.8228%;
+  height: 5.526%;
+  z-index: 28;
+}
+
+.no-children-icon {
+  position: absolute;
+  left: 34.0922%;
+  top: 75.2265%;
+  width: 11.8228%;
+  height: 5.526%;
+  z-index: 29;
+}
+
 /* إعدادات النصوص */
 
 .page-2-text {
@@ -537,7 +555,7 @@ html, body {
   top: 64.7772%;
   width: 15.4026%;
   height: 2.0854%;
-  font-size: 2.7818cqw;
+  font-size: 3.2943cqw;
   color: #af2849;
   z-index: 19;
 }
@@ -547,27 +565,67 @@ html, body {
   top: 66.2224%;
   width: 15.4026%;
   height: 2.0854%;
-  font-size: 2.7818cqw;
+  font-size: 3.2943cqw;
   color: #af2849;
   z-index: 20;
 }
-  .text-17 {
-  left: 26.2452%;
-  top: 75.4403%;
-  width: 47.5110%;
+.text-17 {
+  left: 26.2445%;
+  top: 75.4324%;
+  width: 47.511%;
   height: 2.6956%;
   z-index: 21;
-  font-size: 4cqw;
+  font-size: 4.25cqw;
   color: #602a13;
 }
 
 .text-18 {
-  left: 24.5542%;
-  top: 77.7102%;
-  width: 51.6186%;
+  left: 24.1874%;
+  top: 77.7012%;
+  width: 51.6179%;
   height: 2.6956%;
   z-index: 22;
-  font-size: 4cqw;
+  font-size: 4.25cqw;
+  color: #af2849;
+}
+  
+.text-19 {
+  left: 52.2914%;
+  top: 80.7525%;
+  width: 15.4026%;
+  height: 2.0854%;
+  z-index: 24;
+  font-size: 2.5622cqw;
+  color: #af2849;
+}
+
+.text-20 {
+  left: 52.2914%;
+  top: 82.3063%;
+  width: 15.4026%;
+  height: 2.0854%;
+  z-index: 25;
+  font-size: 2.5622cqw;
+  color: #af2849;
+}
+
+.text-21 {
+  left: 32.2987%;
+  top: 80.7525%;
+  width: 15.4026%;
+  height: 2.0854%;
+  z-index: 26;
+  font-size: 2.5622cqw;
+  color: #af2849;
+}
+
+.text-22 {
+  left: 32.2987%;
+  top: 82.3063%;
+  width: 15.4026%;
+  height: 2.0854%;
+  z-index: 27;
+  font-size: 2.5622cqw;
   color: #af2849;
 }
 
@@ -654,6 +712,20 @@ html, body {
 .invitation-page-2.play-sequence .madani-zaffa-icon,
 .invitation-page-2.play-sequence .text-15,
 .invitation-page-2.play-sequence .text-16 {
+  animation: blurToClear 1s ease 5.5s forwards;
+}
+
+/* ممنوع التصوير مع السطرين 19 و20 */
+.invitation-page-2.play-sequence .no-photography-icon,
+.invitation-page-2.play-sequence .text-19,
+.invitation-page-2.play-sequence .text-20 {
+  animation: blurToClear 1s ease 5.5s forwards;
+}
+
+/* ممنوع الأطفال مع السطرين 21 و22 */
+.invitation-page-2.play-sequence .no-children-icon,
+.invitation-page-2.play-sequence .text-21,
+.invitation-page-2.play-sequence .text-22 {
   animation: blurToClear 1s ease 5.5s forwards;
 }
 
@@ -1168,11 +1240,25 @@ html, body {
   
   <p class="page-2-text text-18">الرجـــــــــــاء تأكيــــــد الحضــــور في الأسفل</p>
 
+  <p class="page-2-text text-19">الرجــــاء</p>
+  
+  <p class="page-2-text text-20">عـدم التصوير</p>
+  
+  <p class="page-2-text text-21">جنــــــــــة</p>
+  
+  <p class="page-2-text text-22">الأطفال منزلهم</p>
+  
+  <img class="no-photography-icon"
+     src="no-photography-icon.png" alt="">
+  
+  <img class="no-children-icon"
+     src="no-children-icon.png" alt="">
+
   <a class="design-rights"
    href="https://www.tiktok.com/@raoum.design"
    target="_blank"
    rel="noopener noreferrer">
-    @RAOUM.DESIGN
+    RAOUM.DESIGN
   </a>
   
 </main>
