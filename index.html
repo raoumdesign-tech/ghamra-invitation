@@ -1248,7 +1248,11 @@ const invitationPage = document.getElementById("invitationPage");
 const screen = document.querySelector(".screen");
 const handleSound = new Audio("handle-knock.mp3");
 const doorSound = new Audio("wooden-door-open.wav");
-
+const musicSound = new Audio("music.mp3");
+musicSound.preload = "auto";
+musicSound.volume = 0.5;
+musicSound.loop = true;
+  
 handleSound.preload = "auto";
 doorSound.preload = "auto";
 
@@ -1275,6 +1279,13 @@ handle.addEventListener("click", () => {
     doorSound.play().catch(error => {
       console.log("Door sound error:", error);
     });
+
+    // تشغيل الموسيقى بعد انتهاء صوت فتح الباب
+doorSound.onended = () => {
+  musicSound.play().catch(error => {
+    console.log("Music error:", error);
+  });
+};
 
     // فتح المصراعين مع بداية الصوت
     scene.classList.add("open");
