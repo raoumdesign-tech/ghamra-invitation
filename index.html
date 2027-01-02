@@ -1265,27 +1265,31 @@ handle.addEventListener("click", () => {
   if (isOpening) return;
   isOpening = true;
 
-  // صوت المقبض
-  handleSound.currentTime = 0;
-  handleSound.play();
+  // تجهيز فتح الباب
+  const openDoor = () => {
+    handleSound.pause();
 
-  // عند انتهاء صوت المقبض
-  handleSound.onended = () => {
-
-    // تشغيل صوت فتح الباب
     doorSound.currentTime = 0;
     doorSound.play().catch(error => {
       console.log("Door sound error:", error);
     });
 
-    // فتح الباب بالتزامن مع الصوت
+    // فتح الباب مع صوت الفتح
     scene.classList.add("open");
 
     setTimeout(() => {
       scene.classList.add("entering");
     }, 300);
-
   };
+
+  // انتظار انتهاء صوت المقبض
+  handleSound.onended = openDoor;
+
+  handleSound.currentTime = 0;
+  handleSound.play().catch(error => {
+    console.log("Handle sound error:", error);
+    openDoor();
+  });
 
 });
 
